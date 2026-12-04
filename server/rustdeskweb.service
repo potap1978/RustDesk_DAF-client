@@ -1,0 +1,13 @@
+[Unit]
+Description=RustDesk client download web server
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -c "import http.server,socketserver; s=socketserver.ThreadingTCPServer(('0.0.0.0',80),http.server.SimpleHTTPRequestHandler); s.serve_forever()"
+WorkingDirectory=/opt/rustdesk/www
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
