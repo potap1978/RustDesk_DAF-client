@@ -1,0 +1,18 @@
+[Unit]
+Description=RustDesk Relay Server (hbbr)
+After=network.target
+
+[Service]
+Type=simple
+LimitNOFILE=1000000
+ExecStart=/opt/rustdesk/bin/hbbr
+WorkingDirectory=/opt/rustdesk/data
+User=root
+Group=root
+Restart=always
+RestartSec=10
+StandardOutput=append:/var/log/rustdesk/hbbr.log
+StandardError=append:/var/log/rustdesk/hbbr.error
+
+[Install]
+WantedBy=multi-user.target
