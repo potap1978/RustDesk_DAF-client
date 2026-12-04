@@ -1,0 +1,18 @@
+[Unit]
+Description=RustDesk Signal Server (hbbs)
+After=network.target
+
+[Service]
+Type=simple
+LimitNOFILE=1000000
+ExecStart=/opt/rustdesk/bin/hbbs -r 192.168.10.2:21117
+WorkingDirectory=/opt/rustdesk/data
+User=root
+Group=root
+Restart=always
+RestartSec=10
+StandardOutput=append:/var/log/rustdesk/hbbs.log
+StandardError=append:/var/log/rustdesk/hbbs.error
+
+[Install]
+WantedBy=multi-user.target
