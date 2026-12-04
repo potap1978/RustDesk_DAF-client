@@ -1,0 +1,12 @@
+[Unit]
+Description=RustDesk client download web server (HTTPS)
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/rustdesk/web_ssl.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
