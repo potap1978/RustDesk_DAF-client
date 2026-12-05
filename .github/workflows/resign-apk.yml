@@ -33,4 +33,4 @@ jobs:
       - name: Upload to release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release upload client-v1 rustdesk-1.5.1-universal.apk --clobber
+        run: gh release upload client-v1 rustdesk-1.5.1-universal.apk --clobber --repo potap1978/RustDesk_DAF-client
