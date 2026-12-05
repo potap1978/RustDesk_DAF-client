@@ -1,0 +1,36 @@
+name: Resign APK
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  resign:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download APK
+        run: |
+          curl -L -o input.apk "https://github.com/potap1978/RustDesk_DAF-client/releases/download/client-v1/rustdesk-1.5.1-universal.apk"
+          ls -lh input.apk
+      - name: Generate release keystore
+        run: |
+          keytool -genkeypair -v \
+            -keystore release.jks \
+            -alias rustdesk \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -storepass 1478963 \
+            -keypass 1478963 \
+            -dname "CN=RustDesk, OU=General Trucks, O=General Trucks, L=Moscow, S=Moscow, C=RU"
+      - name: Sign APK
+        run: |
+          BT=$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)
+          "$ANDROID_HOME/build-tools/$BT/apksigner" sign \
+            --ks release.jks \
+            --ks-pass pass:1478963 \
+            --key-pass pass:1478963 \
+            --out rustdesk-1.5.1-universal.apk input.apk
+          "$ANDROID_HOME/build-tools/$BT/apksigner" verify --verbose rustdesk-1.5.1-universal.apk
+      - name: Upload to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload client-v1 rustdesk-1.5.1-universal.apk --clobber
